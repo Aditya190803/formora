@@ -1,4 +1,4 @@
-import { Client, Databases, Storage, ID, Permission, Role, IndexType } from 'node-appwrite';
+import { Client, Databases, Storage, ID, Permission, Role, DatabasesIndexType } from 'node-appwrite';
 import { config } from 'dotenv';
 import { resolve } from 'path';
 
@@ -217,9 +217,9 @@ async function createFormsCollection(databaseId: string) {
   console.log('Checking and creating indexes...');
   
   const indexes = [
-    { name: 'userId_idx', fields: ['userId'], type: IndexType.Key },
-    { name: 'createdAt_idx', fields: ['createdAt'], type: IndexType.Key },
-    { name: 'slug_idx', fields: ['slug'], type: IndexType.Unique },
+    { name: 'userId_idx', fields: ['userId'], type: DatabasesIndexType.Key },
+    { name: 'createdAt_idx', fields: ['createdAt'], type: DatabasesIndexType.Key },
+    { name: 'slug_idx', fields: ['slug'], type: DatabasesIndexType.Unique },
   ];
 
   for (const idx of indexes) {
@@ -296,8 +296,8 @@ async function createResponsesCollection(databaseId: string) {
   console.log('Checking and creating indexes...');
   
   const indexes = [
-    { name: 'formId_idx', fields: ['formId'], type: IndexType.Key },
-    { name: 'submittedAt_idx', fields: ['submittedAt'], type: IndexType.Key },
+    { name: 'formId_idx', fields: ['formId'], type: DatabasesIndexType.Key },
+    { name: 'submittedAt_idx', fields: ['submittedAt'], type: DatabasesIndexType.Key },
   ];
 
   for (const idx of indexes) {
